@@ -36,3 +36,5 @@ finally { Pop-Location }
 ## 框架与许可
 
 本项目使用 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 5.16.1，安装依赖时由 `maafw` 提供运行库。框架许可见 [LGPL-3.0](LICENSE.md)。
+
+本项目使用仅学习探讨，出现封号情况概不负责。
