@@ -57,6 +57,8 @@ Push-Location .\MaaCourse
 try { ..\.venv\Scripts\python.exe -B -m unittest discover -s tests -v }
 finally { Pop-Location }
 ```
+## 运行测试
+本项目结构主要使用GPT进行辅助开发，代码可能比较史山，大部分功能都还没测试完成，如有问题可以发Issues描述一下问题，看情况修复。
 
 ## 框架与许可
 
