@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "id": "chapter_content_flow",
+  "name": "无标签正文",
+  "builtin": true,
+  "role": "content",
+  "base": "chapter_content_flow",
+  "extends": null,
+  "entry_guard": {
+    "all_of": [
+      {
+        "matcher": "ocr_text",
+        "region": [0.35, 0.04, 0.30, 0.08],
+        "value": "章节",
+        "exact": true,
+        "threshold": 0.75
+      },
+      {
+        "matcher": "ocr_text",
+        "region": [0.82, 0.038, 0.18, 0.105],
+        "value": "讨论",
+        "exact": true,
+        "threshold": 0.75
+      }
+    ],
+    "any_of": []
+  },
+  "container": {
+    "traversal": "vertical_scroll",
+    "scroll_area": [0.035, 0.198, 0.90, 0.802],
+    "fixed_overlays": [
+      {
+        "name": "写笔记浮标",
+        "matcher": "ocr_text",
+        "region": [0.76, 0.66, 0.22, 0.24],
+        "value": "写笔记",
+        "threshold": 0.75
+      }
+    ],
+    "top_markers": [],
+    "end_markers": [
+      {
+        "matcher": "ocr_text",
+        "region": [0.70, 0.80, 0.28, 0.16],
+        "value": "下一节",
+        "exact": true,
+        "threshold": 0.80
+      }
+    ]
+  },
+  "elements": [
+    {
+      "id": "task_pending",
+      "slot": "pending",
+      "label": "待完成任务点",
+      "relation": "block",
+      "matchers": [
+        {
+          "matcher": "ui_node",
+          "web": true,
+          "text": "任务点"
+        },
+        {
+          "matcher": "color_badge",
+          "color": "orange",
+          "region": [0.01, 0.19, 0.22, 0.80]
+        }
+      ]
+    },
+    {
+      "id": "task_done",
+      "slot": "done",
+      "label": "已完成任务点",
+      "relation": "block",
+      "matchers": [
+        {
+          "matcher": "ui_node",
+          "web": true,
+          "text": "任务点已完成"
+        },
+        {
+          "matcher": "color_badge",
+          "color": "green",
+          "region": [0.01, 0.19, 0.26, 0.80]
+        }
+      ]
+    },
+    {
+      "id": "manual_poll",
+      "slot": "block:manual",
+      "label": "投票问卷",
+      "relation": "fixed",
+      "bind_task_marker": true,
+      "matchers": [
+        {
+          "matcher": "ui_node",
+          "web": true,
+          "text_regex": "投票问卷|调查问卷|主题讨论"
+        },
+        {
+          "matcher": "ocr_text",
+          "region": [0.03, 0.19, 0.94, 0.80],
+          "regex": "投票问卷|调查问卷|主题讨论",
+          "threshold": 0.80
+        }
+      ]
+    }
+  ],
+  "behaviors": {
+    "video": { "action": "builtin:video", "params": {} },
+    "quiz": { "action": "builtin:quiz", "params": {} },
+    "attachment": { "action": "builtin:attachment", "params": {} },
+    "embedded": { "action": "builtin:embedded", "params": {} },
+    "reading": { "action": "builtin:reading_probe", "params": {} },
+    "block:manual": {
+      "action": "generic:skip_with_reason",
+      "params": { "reason": "需人工交互任务点，已平滑跳过" }
+    }
+  }
+}

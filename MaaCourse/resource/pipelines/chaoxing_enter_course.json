@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "chaoxing_enter_course",
+  "name": "学习通进入课程流程",
+  "builtin": true,
+  "description": "从学习通首页进入指定课程的章节目录（支持 {{course_name}} 自动替换为当前课程名，可自由录制或微调）。",
+  "package": "com.chaoxing.mobile",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "开始",
+      "pos": [40.0, 180.0],
+      "params": {},
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "find_my_courses",
+      "type": "find_ui_node",
+      "title": "点「我学的课」",
+      "pos": [300.0, 180.0],
+      "params": {
+        "mode": "contains",
+        "value": "我学的课",
+        "exclude_text": "",
+        "relative_to_last": "none",
+        "web": false,
+        "region": null,
+        "click_after": true
+      },
+      "timeout": 15.0,
+      "max_retries": 1
+    },
+    {
+      "id": "wait_list",
+      "type": "wait",
+      "title": "等课程列表",
+      "pos": [560.0, 180.0],
+      "params": {
+        "seconds": 1.5
+      },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "find_course",
+      "type": "find_ui_node",
+      "title": "点目标课程",
+      "pos": [820.0, 180.0],
+      "params": {
+        "mode": "contains",
+        "value": "{{course_name}}",
+        "exclude_text": "",
+        "relative_to_last": "none",
+        "web": false,
+        "region": null,
+        "click_after": true
+      },
+      "timeout": 15.0,
+      "max_retries": 2
+    },
+    {
+      "id": "wait_course",
+      "type": "wait",
+      "title": "等课程首页",
+      "pos": [1080.0, 180.0],
+      "params": {
+        "seconds": 1.5
+      },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "open_chapters",
+      "type": "find_ui_node",
+      "title": "点「章节」",
+      "pos": [1340.0, 180.0],
+      "params": {
+        "mode": "contains",
+        "value": "章节",
+        "exclude_text": "",
+        "relative_to_last": "none",
+        "web": false,
+        "region": null,
+        "click_after": true
+      },
+      "timeout": 15.0,
+      "max_retries": 1
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "已进入课程",
+      "pos": [1600.0, 180.0],
+      "params": {
+        "message": "已按自定义进入流程打开课程"
+      },
+      "timeout": 15.0,
+      "max_retries": 0
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "start", "source_port": "next", "target": "find_my_courses"},
+    {"id": "e2", "source": "find_my_courses", "source_port": "next", "target": "wait_list"},
+    {"id": "e3", "source": "find_my_courses", "source_port": "on_error", "target": "find_course"},
+    {"id": "e4", "source": "wait_list", "source_port": "next", "target": "find_course"},
+    {"id": "e5", "source": "find_course", "source_port": "next", "target": "wait_course"},
+    {"id": "e6", "source": "wait_course", "source_port": "next", "target": "open_chapters"},
+    {"id": "e7", "source": "open_chapters", "source_port": "next", "target": "end"},
+    {"id": "e8", "source": "open_chapters", "source_port": "on_error", "target": "end"}
+  ],
+  "groups": [
+    {
+      "id": "grp_enter_course",
+      "title": "打开课程并进入章节",
+      "color": "#2563EB",
+      "node_ids": ["find_my_courses", "wait_list", "find_course", "wait_course", "open_chapters"]
+    }
+  ]
+}

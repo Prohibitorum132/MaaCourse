@@ -1,0 +1,32 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# MaaCourse runtime data, credentials, logs, and databases
+MaaCourse/.maacourse/
+*.sqlite3-wal
+*.sqlite3-shm
+*.dpapi
+
+# Temporary & patch artifacts
+*.tmp
+*.patch
+.sample-check/
+
+# Local MaaFramework SDK distribution
+/bin/
+/docs/
+/include/
+/lib/
+/resource/
+/sample/
+/share/
+/symbol/
+/tools/
+/README_en.md
+/python/
+.env
+.env.*
+!.env.example

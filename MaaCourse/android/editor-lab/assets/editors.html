@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local WebView editors</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  input, textarea { display: block; margin: 5px 0; width: 95%; font: inherit; }
+  textarea { height: 52px; }
+  [contenteditable] { border: 1px solid; margin: 5px 0; min-height: 25px; width: 95%; }
+</style>
+<input id="single" aria-label="Web input" placeholder="Web input">
+<textarea id="multi" aria-label="Web textarea" placeholder="Web textarea"></textarea>
+<input id="existing" aria-label="Web existing" value="保留文字">
+</html>
+
+<input id="delayed" aria-label="Web delayed rewrite" placeholder="Web delayed rewrite">
+<div id="rich" contenteditable="true" aria-label="Web rich editor">&#8203;</div>
+<script>
+  const delayed = document.getElementById("delayed");
+  delayed.addEventListener("input", () => {
+    const value = delayed.value;
+    setTimeout(() => { delayed.value = value + "!"; }, 600);
+  });
+
+  window.imeProbeState = () => {
+    const web = {};
+    for (const field of document.querySelectorAll("input, textarea, [contenteditable]")) {
+      const bounds = field.getBoundingClientRect();
+      web[field.id] = {
+        focused: document.activeElement === field,
+        text: field.isContentEditable ? field.textContent : field.value,
+        point: [
+          Math.round((bounds.x + bounds.width / 2) * devicePixelRatio),
+          Math.round((bounds.y + bounds.height / 2) * devicePixelRatio)
+        ]
+      };
+    }
+    return { web };
+  };
+</script>

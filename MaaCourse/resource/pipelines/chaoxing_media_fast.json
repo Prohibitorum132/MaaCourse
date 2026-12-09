@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "chaoxing_media_fast",
+  "name": "纯视频与 PDF 速通流",
+  "builtin": true,
+  "description": "只处理视频与 PDF/文档，跳过测验与人工问卷，适合先快速刷完视频和课件。",
+  "package": "com.chaoxing.mobile",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "开始",
+      "pos": [40, 180],
+      "params": {},
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "loop_media",
+      "type": "loop",
+      "title": "循环扫正文",
+      "pos": [290, 180],
+      "params": { "max_iterations": 20, "stop_on_bottom": true },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "play_vid",
+      "type": "play_video",
+      "title": "播放视频",
+      "pos": [550, 100],
+      "params": { "only_pending": true, "watch_to_end": true },
+      "timeout": 1800.0,
+      "max_retries": 1
+    },
+    {
+      "id": "view_doc",
+      "type": "view_pdf",
+      "title": "查看 PDF 文档",
+      "pos": [810, 100],
+      "params": { "wildcard": "*.pdf", "wait_seconds": 20, "auto_return": true },
+      "timeout": 30.0,
+      "max_retries": 1
+    },
+    {
+      "id": "scroll_next",
+      "type": "scroll",
+      "title": "向下滚动",
+      "pos": [810, 260],
+      "params": { "direction": "down", "distance": 0.50, "lane": 0.50, "settle": 0.50 },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "速通完成",
+      "pos": [550, 290],
+      "params": { "message": "视频与 PDF 速通流程完毕" },
+      "timeout": 15.0,
+      "max_retries": 0
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start", "source_port": "next", "target": "loop_media" },
+    { "id": "e2", "source": "loop_media", "source_port": "next", "target": "play_vid" },
+    { "id": "e3", "source": "loop_media", "source_port": "on_error", "target": "end" },
+    { "id": "e4", "source": "play_vid", "source_port": "next", "target": "view_doc" },
+    { "id": "e5", "source": "play_vid", "source_port": "on_error", "target": "view_doc" },
+    { "id": "e6", "source": "view_doc", "source_port": "next", "target": "scroll_next" },
+    { "id": "e7", "source": "view_doc", "source_port": "on_error", "target": "scroll_next" },
+    { "id": "e8", "source": "scroll_next", "source_port": "next", "target": "loop_media" },
+    { "id": "e9", "source": "scroll_next", "source_port": "on_error", "target": "end" }
+  ]
+}

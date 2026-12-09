@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "chaoxing_standard_flow",
+  "name": "学习通标准正文流",
+  "builtin": true,
+  "description": "循环遍历章节正文，核实视频和 PDF，记录跳过的问卷，并在人工提交后核对测验。",
+  "package": "com.chaoxing.mobile",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "开始",
+      "pos": [40, 220],
+      "params": {},
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "loop_body",
+      "type": "loop",
+      "title": "循环遍历正文",
+      "pos": [290, 220],
+      "params": { "max_iterations": 25, "stop_on_bottom": true },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "play_vid",
+      "type": "play_video",
+      "title": "播放视频（系统信号）",
+      "pos": [550, 80],
+      "params": { "only_pending": true, "watch_to_end": true },
+      "timeout": 1800.0,
+      "max_retries": 1
+    },
+    {
+      "id": "view_doc",
+      "type": "view_pdf",
+      "title": "查看 PDF 文档",
+      "pos": [810, 80],
+      "params": { "wildcard": "*.pdf", "wait_seconds": 20, "auto_return": true },
+      "timeout": 30.0,
+      "max_retries": 1
+    },
+    {
+      "id": "skip_poll",
+      "type": "skip_manual",
+      "title": "跳过投票/讨论",
+      "pos": [1070, 80],
+      "params": { "keywords": "投票问卷|调查问卷|主题讨论", "reason": "需人工交互，已自动跳过" },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "do_quiz",
+      "type": "auto_quiz",
+      "title": "测验审核",
+      "pos": [1070, 260],
+      "params": {},
+      "timeout": 300.0,
+      "max_retries": 0
+    },
+    {
+      "id": "scroll_down",
+      "type": "scroll",
+      "title": "向下滚动一屏",
+      "pos": [810, 360],
+      "params": { "direction": "down", "distance": 0.48, "lane": 0.50, "settle": 0.55 },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "本章完成",
+      "pos": [550, 390],
+      "params": { "message": "标准正文流执行完毕" },
+      "timeout": 15.0,
+      "max_retries": 0
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start", "source_port": "next", "target": "loop_body" },
+    { "id": "e2", "source": "loop_body", "source_port": "next", "target": "play_vid" },
+    { "id": "e3", "source": "loop_body", "source_port": "on_error", "target": "end" },
+    { "id": "e4", "source": "play_vid", "source_port": "next", "target": "view_doc" },
+    { "id": "e5", "source": "play_vid", "source_port": "on_error", "target": "view_doc" },
+    { "id": "e6", "source": "view_doc", "source_port": "next", "target": "skip_poll" },
+    { "id": "e7", "source": "view_doc", "source_port": "on_error", "target": "skip_poll" },
+    { "id": "e8", "source": "skip_poll", "source_port": "next", "target": "do_quiz" },
+    { "id": "e9", "source": "skip_poll", "source_port": "on_error", "target": "do_quiz" },
+    { "id": "e10", "source": "do_quiz", "source_port": "next", "target": "scroll_down" },
+    { "id": "e11", "source": "do_quiz", "source_port": "on_error", "target": "scroll_down" },
+    { "id": "e12", "source": "scroll_down", "source_port": "next", "target": "loop_body" },
+    { "id": "e13", "source": "scroll_down", "source_port": "on_error", "target": "end" }
+  ]
+}

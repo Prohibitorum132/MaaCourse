@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "id": "chapter_directory",
+  "name": "学习通章节目录",
+  "builtin": true,
+  "role": "directory",
+  "base": "chapter_directory",
+  "extends": null,
+  "entry_guard": {
+    "all_of": [
+      {
+        "matcher": "ocr_text",
+        "region": [0.05, 0.16, 0.90, 0.48],
+        "value": "章节",
+        "exact": true,
+        "threshold": 0.70
+      }
+    ],
+    "any_of": [
+      {
+        "matcher": "ui_node",
+        "resource_id_suffix": ":id/tv_sub_index"
+      },
+      {
+        "matcher": "ocr_text",
+        "region": [0.05, 0.16, 0.90, 0.80],
+        "regex": "^\\d+\\.\\d+",
+        "threshold": 0.60
+      }
+    ]
+  },
+  "container": {
+    "traversal": "expandable_list",
+    "scroll_area": [0.05, 0.20, 0.90, 0.78],
+    "fixed_overlays": [],
+    "top_markers": [],
+    "end_markers": [
+      {
+        "matcher": "ocr_text",
+        "region": [0.20, 0.80, 0.60, 0.18],
+        "value": "没有更多了",
+        "threshold": 0.75
+      }
+    ]
+  },
+  "elements": [
+    {
+      "id": "chapter_row_native",
+      "slot": "chapter_row",
+      "label": "章节行",
+      "relation": "fixed",
+      "matchers": [
+        {
+          "matcher": "ui_node",
+          "resource_id_suffix": ":id/tv_sub_index"
+        },
+        {
+          "matcher": "ocr_text",
+          "region": [0.11, 0.20, 0.75, 0.79],
+          "regex": "^\\d+(?:\\.\\d+)+",
+          "threshold": 0.60
+        }
+      ]
+    },
+    {
+      "id": "chapter_badge_native",
+      "slot": "chapter_badge",
+      "label": "章节徽标",
+      "relation": "row",
+      "matchers": [
+        {
+          "matcher": "ui_node",
+          "resource_id_suffix": ":id/tv_icon"
+        },
+        {
+          "matcher": "color_badge",
+          "color": "orange",
+          "region": [0.04, 0.20, 0.10, 0.79]
+        }
+      ]
+    }
+  ],
+  "behaviors": {}
+}

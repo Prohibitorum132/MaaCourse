@@ -1,0 +1,4 @@
+MaaCommonAssets: https://github.com/MaaXYZ/MaaCommonAssets/tree/9adc92ed264318c4d13dcf6df4565c746169a20e/OCR/ppocr_v5/zh_cn
+PP-OCRv5 mobile Chinese models from PaddleOCR, converted by MaaCommonAssets.
+License texts are in ../NOTICE-MaaCommonAssets.txt and ../NOTICE-PaddleOCR.txt.
+Used only by the read-only page preview.

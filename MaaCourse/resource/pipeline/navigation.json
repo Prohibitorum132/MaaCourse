@@ -1,0 +1,6 @@
+{
+  "EscBack": {
+    "action": {"type": "ClickKey", "param": {"key": 4}},
+    "post_delay": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "用户提供的《稳定性回归检查》附件，2026-11-28",
+  "crop_insets": [1, 40, 1, 2],
+  "screenshots": {
+    "image(20261128-092228).png": {"page": "chapter_content_flow", "chapter": "1.3", "contains": ["quiz"], "play_glyphs": 0},
+    "image(20261128-091753).png": {"page": "chapter_content_flow", "chapter": "1.2", "contains": ["pending", "condition", "done", "video"], "play_glyphs": 1},
+    "image(20261128-091703).png": {"page": "chapter_content_flow", "chapter": "1.2", "contains": ["condition", "video"], "play_glyphs": 1},
+    "image(20261128-091620).png": {"page": "chapter_content_flow", "chapter": "1.2", "contains": ["pending", "condition", "done", "video"], "play_glyphs": 1},
+    "image(20261128-062426).png": {"page": "chapter_content_flow", "chapter": "1.1", "contains": ["attachment", "video"], "play_glyphs": 1},
+    "image(20261128-062421).png": {"page": "chapter_directory", "contains": ["chapter_row"], "play_glyphs": 0},
+    "image(20261128-062404).png": {"page": "chapter_content_flow", "chapter": "1.1", "contains": ["embedded"], "play_glyphs": 0},
+    "image(20261128-062358).png": {"page": "chapter_content_flow", "chapter": "1.1", "contains": ["video", "embedded"], "play_glyphs": 1},
+    "image(20261128-062354).png": {"page": "chapter_directory", "contains": ["chapter_row"], "play_glyphs": 0}
+  }
+}

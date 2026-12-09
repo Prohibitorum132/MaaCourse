@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "chaoxing_tabs_flow",
+  "name": "标签式正文流",
+  "builtin": true,
+  "description": "依次进入讲义、视频和测验标签，核实 PDF 和视频，并在人工提交后核对测验。",
+  "package": "com.chaoxing.mobile",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "开始",
+      "pos": [40, 200],
+      "params": {},
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "tab_doc",
+      "type": "find_ocr",
+      "title": "切到讲义/课件标签",
+      "pos": [240, 120],
+      "params": { "mode": "regex", "value": "讲义|课件", "threshold": 0.78, "region": [0.02, 0.16, 0.96, 0.14], "click_after": true },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "open_pdf",
+      "type": "view_pdf",
+      "title": "查看 PDF 讲义",
+      "pos": [490, 120],
+      "params": { "wildcard": "*.pdf", "wait_seconds": 20, "auto_return": true },
+      "timeout": 30.0,
+      "max_retries": 1
+    },
+    {
+      "id": "tab_video",
+      "type": "find_ocr",
+      "title": "切到视频标签",
+      "pos": [240, 280],
+      "params": { "mode": "contains", "value": "视频", "threshold": 0.78, "region": [0.02, 0.16, 0.96, 0.14], "click_after": true },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "watch_vid",
+      "type": "play_video",
+      "title": "播放视频任务点",
+      "pos": [490, 280],
+      "params": { "only_pending": true, "watch_to_end": true },
+      "timeout": 1800.0,
+      "max_retries": 1
+    },
+    {
+      "id": "tab_quiz",
+      "type": "find_ocr",
+      "title": "切到测验标签",
+      "pos": [740, 200],
+      "params": { "mode": "contains", "value": "测验", "threshold": 0.78, "region": [0.02, 0.16, 0.96, 0.14], "click_after": true },
+      "timeout": 15.0,
+      "max_retries": 0
+    },
+    {
+      "id": "run_quiz",
+      "type": "auto_quiz",
+      "title": "测验审核",
+      "pos": [980, 200],
+      "params": {},
+      "timeout": 300.0,
+      "max_retries": 0
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "完成",
+      "pos": [1210, 200],
+      "params": { "message": "标签式正文流执行完毕" },
+      "timeout": 15.0,
+      "max_retries": 0
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start", "source_port": "next", "target": "tab_doc" },
+    { "id": "e2", "source": "tab_doc", "source_port": "next", "target": "open_pdf" },
+    { "id": "e3", "source": "tab_doc", "source_port": "on_error", "target": "tab_video" },
+    { "id": "e4", "source": "open_pdf", "source_port": "next", "target": "tab_video" },
+    { "id": "e5", "source": "open_pdf", "source_port": "on_error", "target": "tab_video" },
+    { "id": "e6", "source": "tab_video", "source_port": "next", "target": "watch_vid" },
+    { "id": "e7", "source": "tab_video", "source_port": "on_error", "target": "tab_quiz" },
+    { "id": "e8", "source": "watch_vid", "source_port": "next", "target": "tab_quiz" },
+    { "id": "e9", "source": "watch_vid", "source_port": "on_error", "target": "tab_quiz" },
+    { "id": "e10", "source": "tab_quiz", "source_port": "next", "target": "run_quiz" },
+    { "id": "e11", "source": "tab_quiz", "source_port": "on_error", "target": "end" },
+    { "id": "e12", "source": "run_quiz", "source_port": "next", "target": "end" },
+    { "id": "e13", "source": "run_quiz", "source_port": "on_error", "target": "end" }
+  ]
+}

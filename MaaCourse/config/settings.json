@@ -1,0 +1,20 @@
+{
+  "adb": "",
+  "serial": "",
+  "theme": "system",
+  "reconnect": true,
+  "restore": true,
+  "on_error": "pause",
+  "held_serial": "",
+  "ai_enabled": false,
+  "question_bank_enabled": true,
+  "ocs_bank_enabled": false,
+  "quiz_auto_fill_submit": false,
+  "quiz_submit_after_verify": false,
+  "log_level": "standard",
+  "log_days": 7,
+  "log_limit": 50,
+  "keep_failure_screenshots": true,
+  "scan_recording": "on_failure",
+  "queue": []
+}

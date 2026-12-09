@@ -1,0 +1,29 @@
+{
+  "name": "习近平新时代中国特色社会主义思想概论",
+  "template_root": "ideology",
+  "entry": {"template": "course_card.png", "roi": [0.15, 0.11, 0.82, 0.88], "threshold": 0.62},
+  "title": {"template": "course_title.png", "roi": [0.15, 0.04, 0.72, 0.06], "threshold": 0.88},
+  "chapter_roi": [0.119, 0.20, 0.51, 0.79],
+  "chapter_threshold": 0.71,
+  "badge_offset": [-34, 17],
+  "chapters": [
+    {"id": "1.1", "template": "chapter_01.png"},
+    {"id": "2.1", "template": "chapter_02.png"},
+    {"id": "2.2", "template": "chapter_03.png"},
+    {"id": "2.3", "template": "chapter_04.png"},
+    {"id": "2.4", "template": "chapter_05.png"},
+    {"id": "2.5", "template": "chapter_06.png"},
+    {"id": "3.1", "template": "chapter_07.png"},
+    {"id": "3.2", "template": "chapter_08.png"},
+    {"id": "3.3", "template": "chapter_09.png"},
+    {"id": "3.4", "template": "chapter_10.png"},
+    {"id": "3.5", "template": "chapter_11.png"},
+    {"id": "3.6", "template": "chapter_12.png"},
+    {"id": "3.7", "template": "chapter_13.png"},
+    {"id": "4.1", "template": "chapter_14.png"},
+    {"id": "4.2", "template": "chapter_15.png"},
+    {"id": "4.3", "template": "chapter_16.png"},
+    {"id": "4.4", "template": "chapter_17.png"},
+    {"id": "4.5", "template": "chapter_18.png"}
+  ]
+}

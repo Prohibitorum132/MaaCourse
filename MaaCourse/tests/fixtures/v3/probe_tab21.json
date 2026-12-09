@@ -1,0 +1,189 @@
+{
+  "label:1讲义": {
+    "area": [
+      0.043,
+      0.3086,
+      0.877,
+      0.6805
+    ],
+    "top": false,
+    "passive": true,
+    "lines": [
+      "③深刻改变了世界发展的趋势和格局（教材P2）。",
+      "为人类文明进步作出了重大贡献。1840年鸦片战争以后，由于西方列",
+      "强的入侵和封建统治的腐败，",
+      "给苦苦探寻救亡图存出路的中国人民指明了前进方向、提供了全新选择",
+      "在马克思列宁主义同中国工人运动的紧密结合中，",
+      "年应运而生",
+      "发展的方向和进程，②深刻改变了中国人民和中华民族的前途和命运，",
+      "潮竞相发声，包括改良主义、自由主义、社会达尔文主义、无政府主义，",
+      "种思潮，哪一种主义，都没能解决中国的实际问题，末能改变旧中国的",
+      "迫切需要新的组织凝聚革命力量，",
+      "一切创造，归结起来就是",
+      "国家蒙辱，人民蒙难，文明蒙尘，中华民族遭受了前所未有的劫难"
+    ],
+    "down": {
+      "mean": 27.86,
+      "max_band": 0.25,
+      "same": false,
+      "list": null
+    },
+    "restored": {
+      "mean": 22.16,
+      "max_band": 0.226,
+      "same": false,
+      "list": 6
+    },
+    "restored_vs_down": {
+      "mean": 29.93,
+      "max_band": 0.278,
+      "same": false,
+      "list": null
+    },
+    "restored_settled": {
+      "mean": 22.16,
+      "max_band": 0.226,
+      "same": false,
+      "list": 6
+    }
+  },
+  "label:2课件": {
+    "area": [
+      0.043,
+      0.3094,
+      0.877,
+      0.6797
+    ],
+    "top": false,
+    "passive": true,
+    "lines": [
+      "【教学课件】",
+      "三、好何认识土义对三大理论气及其三关影？",
+      "PI",
+      "1949-1978年",
+      "1978—2012年",
+      "1919—1949年",
+      "2012年至今",
+      "在中国革命、建设、改革的历史进程中，马克思主义中国化实现了三大飞跃。",
+      "时间",
+      "理论成果.pptx",
+      "1.专题一马克思主义中国的历史进程与",
+      "84.87MB"
+    ],
+    "down": {
+      "mean": 41.97,
+      "max_band": 0.334,
+      "same": false,
+      "list": null
+    },
+    "restored": {
+      "mean": 9.28,
+      "max_band": 0.142,
+      "same": false,
+      "list": 3
+    },
+    "restored_vs_down": {
+      "mean": 42.6,
+      "max_band": 0.337,
+      "same": false,
+      "list": null
+    },
+    "restored_settled": {
+      "mean": 9.28,
+      "max_band": 0.142,
+      "same": false,
+      "list": 3
+    }
+  },
+  "label:3教师微课": {
+    "area": [
+      0.043,
+      0.3086,
+      0.877,
+      0.6805
+    ],
+    "top": false,
+    "passive": true,
+    "lines": [
+      "飞跃",
+      "【教师微课】",
+      "【超星教学案例】",
+      "任务点已完成",
+      "马克思主义中国化的理",
+      "真理的味道非常甜",
+      "写笔记"
+    ],
+    "down": {
+      "mean": 74.78,
+      "max_band": 0.985,
+      "same": false,
+      "list": 340
+    },
+    "restored": {
+      "mean": 0.0,
+      "max_band": 0.0,
+      "same": true,
+      "list": 1
+    },
+    "restored_vs_down": {
+      "mean": 74.78,
+      "max_band": 0.985,
+      "same": false,
+      "list": null
+    },
+    "restored_settled": {
+      "mean": 0.0,
+      "max_band": 0.0,
+      "same": true,
+      "list": 1
+    }
+  },
+  "label:4测验": {
+    "area": [
+      0.043,
+      0.3086,
+      0.877,
+      0.6805
+    ],
+    "top": false,
+    "passive": true,
+    "lines": [
+      "【章节测验】",
+      "成果",
+      "章节测验",
+      "1.[单选题]",
+      "()给中国送来了马克思列宁主义。(5.0)",
+      "马克思主义中国化的历史进程和理论",
+      "任务点",
+      "R",
+      "五四运动",
+      "巴黎革命",
+      "由此作答",
+      "写笔记"
+    ],
+    "down": {
+      "mean": 13.99,
+      "max_band": 0.14,
+      "same": false,
+      "list": null
+    },
+    "restored": {
+      "mean": 0.0,
+      "max_band": 0.0,
+      "same": true,
+      "list": 1
+    },
+    "restored_vs_down": {
+      "mean": 13.99,
+      "max_band": 0.14,
+      "same": false,
+      "list": null
+    },
+    "restored_settled": {
+      "mean": 0.0,
+      "max_band": 0.0,
+      "same": true,
+      "list": 1
+    }
+  }
+}

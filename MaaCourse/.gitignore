@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.maacourse/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.sample-check/
+*.tmp
+*.sqlite3-wal
+*.sqlite3-shm
+*.dpapi
