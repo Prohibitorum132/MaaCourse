@@ -1,3 +1,6 @@
+本项目使用仅学习探讨，出现封号情况概不负责。
+
+
 # MaaCourse 学习通课程助手
 
 MaaCourse 通过 MaaFramework 连接 Android 模拟器，在 Windows 工作台管理课程队列、扫描章节任务点、查看学习记录，并提供本地题库和可视化流程编辑器。
@@ -36,5 +39,3 @@ finally { Pop-Location }
 ## 框架与许可
 
 本项目使用 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 5.16.1，安装依赖时由 `maafw` 提供运行库。框架许可见 [LGPL-3.0](LICENSE.md)。
-
-本项目使用仅学习探讨，出现封号情况概不负责。
